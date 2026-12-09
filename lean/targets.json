@@ -24,6 +24,30 @@
           "value": "该问题考察两个有重叠的约化态的次熵之和，能否总是给出联合态与重叠子系统的次熵之和的上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Repeated and zero eigenvalues remain in the domain and use continuous extension. The one-dimensional formula has an empty product, and dimension zero has no trace-one matrix.",
+        "correspondence": {
+          "conclusion": "wishpool_target_prop places the joint state and B on the left of ≤, and AB and BC on the right. The stated question is whether this holds for every joint state.",
+          "correspondence": "The target codifies the source using finite matrix coordinates. The right trace eliminates C, the left trace eliminates A, and the coordinate associator gives the left trace the BC index type.",
+          "definitions": "The first paragraph of §7.1 gives the finite-dimensional eigenvalue formula. Unitary invariance expresses dependence on the spectrum, and Proposition 7.1(4) supports the continuous extension throughout density states.",
+          "hypotheses": "The manuscript and Lean use finite complex systems and a positive semidefinite trace-one joint matrix. Positivity and pairwise distinctness of the eigenvalues qualify the formula on individual spectra.",
+          "reviewer": "site-review--EDBM5xRNaxSCFboO4tdTrd7B78syM1E6xGjhMTBlj8",
+          "scope": "The recorded problem is the tripartite question. The preceding bipartite question has its own topic. The source identifies the Q under discussion and the pinned TrureTuring declaration refutes the tripartite assertion.",
+          "source_statement": "The sentence beginning “A similarly question can be asked” after Proposition 7.1 on p. 14 of arXiv:1510.08859v2 displays Q of ABC plus Q of B at most Q of AB plus Q of BC."
+        },
+        "dependencies": "The frozen target imports Mathlib. Its matrix lemmas preserve positivity and trace under partial trace and reindexing. The fixed upstream refutation is cited as a later result and is separate from the target definition.",
+        "domains": "A, B and C range over finite coordinate types. A density state is a complex positive semidefinite matrix of trace one, and the finite tensor product is represented by a product coordinate type.",
+        "evidence": {
+          "audit_sha256": "ab7e9569ceca9ea9b1d9436767bc7be1aa9c802c6d1a1ccf1a9a8bb89f25bd70",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cc5ec53a0c285549e97f7e8243cba087a31244c3c5e7ea09e0e16732c1cfa542"
+        },
+        "nonvacuity": "Each positive finite dimension admits the normalized identity state. The fixed upstream canonicalSubentropy supplies a family realizing the specification, and its three-qubit witness supplies a concrete joint input.",
+        "preparer": "site-publication-3bcdf56f3d12441d0ec344d6c08d60dc7fdda3ac",
+        "reviewer": "site-review--EDBM5xRNaxSCFboO4tdTrd7B78syM1E6xGjhMTBlj8",
+        "source_sha256": "6347023955e60f2f0e19c88c3c1e97cd3649c8daed9390345ac9ae6213f3eb0e",
+        "target_digest": "d1d19350ce5f6bb58bf39929e8a8196176da4901e3c9489edcfff1faaed8c8ff"
+      },
       "source": {
         "authors": [
           "Lin Zhang",
@@ -36,7 +60,7 @@
         "revision": "3bcdf56f3d12441d0ec344d6c08d60dc7fdda3ac",
         "sha256": "6347023955e60f2f0e19c88c3c1e97cd3649c8daed9390345ac9ae6213f3eb0e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d1d19350ce5f6bb58bf39929e8a8196176da4901e3c9489edcfff1faaed8c8ff"
     }
   }
