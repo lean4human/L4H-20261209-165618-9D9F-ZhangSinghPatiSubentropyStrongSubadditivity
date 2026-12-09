@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-165618-9D9F-ZhangSinghPatiSubentropyStrongSubadditivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$, $B$ and $C$ be finite-dimensional complex quantum systems. Let $\\rho_{ABC}$ be any positive semidefinite trace-one operator on $A\\otimes B\\otimes C$. Its reduced states are $\\rho_{AB}=\\operatorname{Tr}_C\\rho_{ABC}$, $\\rho_{BC}=\\operatorname{Tr}_A\\rho_{ABC}$ and $\\rho_B=\\operatorname{Tr}_A\\rho_{AB}$.\n\nFor a density matrix with positive pairwise distinct eigenvalues $\\lambda_1,\\ldots,\\lambda_n$, the subentropy $Q$ is given by\n$$Q(\\rho)=-\\sum_{i=1}^{n}\\frac{\\lambda_i^n\\ln\\lambda_i}{\\prod_{j\\ne i}(\\lambda_i-\\lambda_j)}.$$\nUse the continuous extension for repeated or zero eigenvalues.\n\nDoes strong subadditivity hold for every such tripartite state?\n$$Q(\\rho_{ABC})+Q(\\rho_B)\\le Q(\\rho_{AB})+Q(\\rho_{BC}).$$",
+          "title": "Strong subadditivity of quantum subentropy (Zhang–Singh–Pati)",
+          "value": "The question asks whether the subentropies of two overlapping marginals always bound the sum of the joint subentropy and the subentropy of the overlap."
+        },
+        "zh": {
+          "statement": "设 $A$、$B$、$C$ 为有限维复量子系统，$\\rho_{ABC}$ 为 $A\\otimes B\\otimes C$ 上任意迹为一的半正定算子。约化态为 $\\rho_{AB}=\\operatorname{Tr}_C\\rho_{ABC}$、$\\rho_{BC}=\\operatorname{Tr}_A\\rho_{ABC}$ 和 $\\rho_B=\\operatorname{Tr}_A\\rho_{AB}$。\n\n密度矩阵的特征值 $\\lambda_1,\\ldots,\\lambda_n$ 均为正且两两不同时，次熵 $Q$ 由下式给出。\n$$Q(\\rho)=-\\sum_{i=1}^{n}\\frac{\\lambda_i^n\\ln\\lambda_i}{\\prod_{j\\ne i}(\\lambda_i-\\lambda_j)}.$$\n有重特征值或零特征值时取连续延拓。\n\n次熵对每个这样的三体态都满足强次可加性吗？\n$$Q(\\rho_{ABC})+Q(\\rho_B)\\le Q(\\rho_{AB})+Q(\\rho_{BC}).$$",
+          "title": "量子次熵的强次可加性（Zhang–Singh–Pati）",
+          "value": "该问题考察两个有重叠的约化态的次熵之和，能否总是给出联合态与重叠子系统的次熵之和的上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lin Zhang",
+          "Uttam Singh",
+          "Arun K. Pati"
+        ],
+        "locator": "arXiv:1510.08859v2, §7.1, Quantum Subentropy, p. 14, the sentence beginning “A similarly question can be asked for the strong subadditivity of subentropy” after Proposition 7.1. §7.1, pp. 13–14, the opening paragraph defines subentropy and its extension at coincident eigenvalues. Proposition 7.1(4) states continuity on density matrices.",
+        "path": "README.md",
+        "prior_credit": "Zhang, Singh and Pati pose the universal tripartite inequality in §7.1. Their definition credits Jozsa, Robb and Wootters in reference [20]. At the pinned TrureTuring revision, StrongSubadditivityRefutation.result refutes the full inequality. A Bell pair on AB tensored with a maximally mixed qubit on C gives a left-hand side exceeding the right-hand side by 1/12.",
+        "revision": "3bcdf56f3d12441d0ec344d6c08d60dc7fdda3ac",
+        "sha256": "6347023955e60f2f0e19c88c3c1e97cd3649c8daed9390345ac9ae6213f3eb0e"
+      },
+      "state": "preparing",
+      "target_digest": "d1d19350ce5f6bb58bf39929e8a8196176da4901e3c9489edcfff1faaed8c8ff"
+    }
+  }
 }
