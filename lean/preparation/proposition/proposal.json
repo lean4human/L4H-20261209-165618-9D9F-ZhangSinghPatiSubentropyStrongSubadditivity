@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$, $B$ and $C$ be finite-dimensional complex quantum systems. Let $\\rho_{ABC}$ be any positive semidefinite trace-one operator on $A\\otimes B\\otimes C$.",
+      "id": "finite-density-states",
+      "lean_fragment": "abbrev ZhangDensityState (ι : Type*) [Fintype ι] [DecidableEq ι] :=\n  {rho : CStarMatrix ι ι ℂ // 0 ≤ rho ∧ Matrix.trace rho = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\rho_{AB}=\\operatorname{Tr}_C\\rho_{ABC}$",
+      "id": "marginal-ab",
+      "lean_fragment": "Q.value (zhangMarginalRight rho)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\rho_{BC}=\\operatorname{Tr}_A\\rho_{ABC}$",
+      "id": "marginal-bc",
+      "lean_fragment": "Q.value (zhangMarginalLeft (zhangReassocState rho))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\rho_B=\\operatorname{Tr}_A\\rho_{AB}$",
+      "id": "marginal-b",
+      "lean_fragment": "Q.value (zhangMarginalLeft (zhangMarginalRight rho))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a density matrix with positive pairwise distinct eigenvalues $\\lambda_1,\\ldots,\\lambda_n$, the subentropy $Q$ is given by\n$$Q(\\rho)=-\\sum_{i=1}^{n}\\frac{\\lambda_i^n\\ln\\lambda_i}{\\prod_{j\\ne i}(\\lambda_i-\\lambda_j)}.$$",
+      "id": "spectral-formula",
+      "lean_fragment": "  invariant : ∀ {ι : Type} [Fintype ι] [DecidableEq ι]\n    (rho sigma : ZhangDensityState ι) (U : Matrix.unitaryGroup ι ℂ),\n    CStarMatrix.ofMatrix.symm rho.1 =\n      (U : Matrix ι ι ℂ) * CStarMatrix.ofMatrix.symm sigma.1 * star (U : Matrix ι ι ℂ) →\n    value rho = value sigma\n  formula : ∀ {ι : Type} [Fintype ι] [DecidableEq ι]\n    (rho : ZhangDensityState ι) (p : ι → ℝ),\n    CStarMatrix.ofMatrix.symm rho.1 = Matrix.diagonal (fun i => (p i : ℂ)) →\n    (∀ i, 0 < p i) → (∑ i, p i = 1) → Function.Injective p →\n    value rho = -(∑ i, p i ^ Fintype.card ι * Real.log (p i) /\n      (∏ j ∈ Finset.univ.erase i, (p i - p j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the continuous extension for repeated or zero eigenvalues.",
+      "id": "continuous-extension",
+      "lean_fragment": "  continuous : ∀ {ι : Type} [Fintype ι] [DecidableEq ι], Continuous (@value ι _ _)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does strong subadditivity hold for every such tripartite state?\n$$Q(\\rho_{ABC})+Q(\\rho_B)\\le Q(\\rho_{AB})+Q(\\rho_{BC}).$$",
+      "id": "universal-strong-subadditivity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ Q : ZhangSubentropy,\n  ∀ (A B C : Type) [Fintype A] [DecidableEq A]\n    [Fintype B] [DecidableEq B] [Fintype C] [DecidableEq C]\n    (rho : ZhangDensityState ((A × B) × C)),\n    Q.value rho + Q.value (zhangMarginalLeft (zhangMarginalRight rho)) ≤\n      Q.value (zhangMarginalRight rho) + Q.value (zhangMarginalLeft (zhangReassocState rho))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3bcdf56f3d12441d0ec344d6c08d60dc7fdda3ac",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the universal inequality for finite complex density states, with the three partial traces attached to one joint state and with subentropy defined by the continuous spectral specification.",
+      "credit": "Lin Zhang, Uttam Singh and Arun K. Pati ask the question in arXiv:1510.08859v2, §7.1, p. 14. The spectral definition credits Jozsa, Robb and Wootters. The pinned TrureTuring result supplies the later formal refutation.",
+      "motivation": "Quantum subentropy gives a lower bound on accessible information. This question asks whether the subentropies of two overlapping marginals bound the sum of the joint and overlap subentropies.",
+      "statement": "Let $A$, $B$ and $C$ be finite-dimensional complex quantum systems. Let $\\rho_{ABC}$ be any positive semidefinite trace-one operator on $A\\otimes B\\otimes C$. Its reduced states are $\\rho_{AB}=\\operatorname{Tr}_C\\rho_{ABC}$, $\\rho_{BC}=\\operatorname{Tr}_A\\rho_{ABC}$ and $\\rho_B=\\operatorname{Tr}_A\\rho_{AB}$.\n\nFor a density matrix with positive pairwise distinct eigenvalues $\\lambda_1,\\ldots,\\lambda_n$, the subentropy $Q$ is given by\n$$Q(\\rho)=-\\sum_{i=1}^{n}\\frac{\\lambda_i^n\\ln\\lambda_i}{\\prod_{j\\ne i}(\\lambda_i-\\lambda_j)}.$$\nUse the continuous extension for repeated or zero eigenvalues.\n\nDoes strong subadditivity hold for every such tripartite state?\n$$Q(\\rho_{ABC})+Q(\\rho_B)\\le Q(\\rho_{AB})+Q(\\rho_{BC}).$$",
+      "title": "Strong subadditivity of quantum subentropy (Zhang–Singh–Pati)"
+    },
+    "zh": {
+      "contribution": "Lean 目标把问题表述为对任意有限维复三体密度态成立的不等式。三个约化态都来自同一联合态，次熵由谱公式及其连续延拓刻画。",
+      "credit": "Lin Zhang、Uttam Singh 和 Arun K. Pati 在 arXiv:1510.08859v2 第 7.1 节第 14 页提出该问题。谱定义援引 Jozsa、Robb 和 Wootters。固定提交的 TrureTuring 声明给出后续形式化否证。",
+      "motivation": "量子次熵给出可访问信息的下界。本题询问两个有重叠的约化态的次熵之和，能否总是给出联合态及其重叠子系统的次熵之和的上界。",
+      "statement": "设 $A$、$B$、$C$ 为有限维复量子系统，$\\rho_{ABC}$ 为 $A\\otimes B\\otimes C$ 上任意迹为一的半正定算子。约化态为 $\\rho_{AB}=\\operatorname{Tr}_C\\rho_{ABC}$、$\\rho_{BC}=\\operatorname{Tr}_A\\rho_{ABC}$ 和 $\\rho_B=\\operatorname{Tr}_A\\rho_{AB}$。\n\n密度矩阵的特征值 $\\lambda_1,\\ldots,\\lambda_n$ 均为正且两两不同时，次熵 $Q$ 由下式给出。\n$$Q(\\rho)=-\\sum_{i=1}^{n}\\frac{\\lambda_i^n\\ln\\lambda_i}{\\prod_{j\\ne i}(\\lambda_i-\\lambda_j)}.$$\n有重特征值或零特征值时取连续延拓。\n\n次熵对每个这样的三体态都满足强次可加性吗？\n$$Q(\\rho_{ABC})+Q(\\rho_B)\\le Q(\\rho_{AB})+Q(\\rho_{BC}).$$",
+      "title": "量子次熵的强次可加性（Zhang–Singh–Pati）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-165618-9D9F-ZhangSinghPatiSubentropyStrongSubadditivity",
+  "review_scope": {
+    "boundary_cases": "Repeated and zero eigenvalues remain in the domain and use continuous extension. The one-dimensional formula has an empty product, and dimension zero has no trace-one matrix.",
+    "correspondence": {
+      "conclusion": "wishpool_target_prop places the joint state and B on the left of ≤, and AB and BC on the right. The stated question is whether this holds for every joint state.",
+      "correspondence": "The target codifies the source using finite matrix coordinates. The right trace eliminates C, the left trace eliminates A, and the coordinate associator gives the left trace the BC index type.",
+      "definitions": "The first paragraph of §7.1 gives the finite-dimensional eigenvalue formula. Unitary invariance expresses dependence on the spectrum, and Proposition 7.1(4) supports the continuous extension throughout density states.",
+      "hypotheses": "The manuscript and Lean use finite complex systems and a positive semidefinite trace-one joint matrix. Positivity and pairwise distinctness of the eigenvalues qualify the formula on individual spectra.",
+      "reviewer": "site-review--EDBM5xRNaxSCFboO4tdTrd7B78syM1E6xGjhMTBlj8",
+      "scope": "The recorded problem is the tripartite question. The preceding bipartite question has its own topic. The source identifies the Q under discussion and the pinned TrureTuring declaration refutes the tripartite assertion.",
+      "source_statement": "The sentence beginning “A similarly question can be asked” after Proposition 7.1 on p. 14 of arXiv:1510.08859v2 displays Q of ABC plus Q of B at most Q of AB plus Q of BC."
+    },
+    "dependencies": "The frozen target imports Mathlib. Its matrix lemmas preserve positivity and trace under partial trace and reindexing. The fixed upstream refutation is cited as a later result and is separate from the target definition.",
+    "domains": "A, B and C range over finite coordinate types. A density state is a complex positive semidefinite matrix of trace one, and the finite tensor product is represented by a product coordinate type.",
+    "nonvacuity": "Each positive finite dimension admits the normalized identity state. The fixed upstream canonicalSubentropy supplies a family realizing the specification, and its three-qubit witness supplies a concrete joint input.",
+    "preparer": "site-publication-3bcdf56f3d12441d0ec344d6c08d60dc7fdda3ac",
+    "reviewer": "site-review--EDBM5xRNaxSCFboO4tdTrd7B78syM1E6xGjhMTBlj8",
+    "source_sha256": "6347023955e60f2f0e19c88c3c1e97cd3649c8daed9390345ac9ae6213f3eb0e",
+    "target_digest": "d1d19350ce5f6bb58bf39929e8a8196176da4901e3c9489edcfff1faaed8c8ff"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lin Zhang",
+      "Uttam Singh",
+      "Arun K. Pati"
+    ],
+    "locator": "arXiv:1510.08859v2, §7.1, Quantum Subentropy, p. 14, the sentence beginning “A similarly question can be asked for the strong subadditivity of subentropy” after Proposition 7.1. §7.1, pp. 13–14, the opening paragraph defines subentropy and its extension at coincident eigenvalues. Proposition 7.1(4) states continuity on density matrices.",
+    "path": "README.md",
+    "prior_credit": "Zhang, Singh and Pati pose the universal tripartite inequality in §7.1. Their definition credits Jozsa, Robb and Wootters in reference [20]. At the pinned TrureTuring revision, StrongSubadditivityRefutation.result refutes the full inequality. A Bell pair on AB tensored with a maximally mixed qubit on C gives a left-hand side exceeding the right-hand side by 1/12.",
+    "revision": "3bcdf56f3d12441d0ec344d6c08d60dc7fdda3ac",
+    "sha256": "6347023955e60f2f0e19c88c3c1e97cd3649c8daed9390345ac9ae6213f3eb0e"
+  },
+  "source_digest": "6347023955e60f2f0e19c88c3c1e97cd3649c8daed9390345ac9ae6213f3eb0e",
+  "sources": {
+    "README.md": {
+      "sha256": "6347023955e60f2f0e19c88c3c1e97cd3649c8daed9390345ac9ae6213f3eb0e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder CStarAlgebra\n\n/-- Finite complex density matrices, with the topology inherited from matrices. -/\nabbrev ZhangDensityState (ι : Type*) [Fintype ι] [DecidableEq ι] :=\n  {rho : CStarMatrix ι ι ℂ // 0 ≤ rho ∧ Matrix.trace rho = 1}\n\nprivate noncomputable def zhangPartialTraceLeft {A B : Type*} [Fintype A]\n    (joint : Matrix (A × B) (A × B) ℂ) : Matrix B B ℂ :=\n  fun b d => ∑ a, joint (a, b) (a, d)\n\nprivate noncomputable def zhangPartialTraceRight {A B : Type*} [Fintype B]\n    (joint : Matrix (A × B) (A × B) ℂ) : Matrix A A ℂ :=\n  fun a c => ∑ b, joint (a, b) (c, b)\n\nprivate theorem zhangTracePartialTraceLeft {A B : Type*} [Fintype A] [Fintype B]\n    (joint : Matrix (A × B) (A × B) ℂ) :\n    Matrix.trace (zhangPartialTraceLeft joint) = Matrix.trace joint := by\n  simp only [Matrix.trace, Matrix.diag_apply, zhangPartialTraceLeft]\n  exact (Fintype.sum_prod_type_right fun p : A × B => joint p p).symm\n\nprivate theorem zhangTracePartialTraceRight {A B : Type*} [Fintype A] [Fintype B]\n    (joint : Matrix (A × B) (A × B) ℂ) :\n    Matrix.trace (zhangPartialTraceRight joint) = Matrix.trace joint := by\n  simp only [Matrix.trace, Matrix.diag_apply, zhangPartialTraceRight]\n  exact (Fintype.sum_prod_type fun p : A × B => joint p p).symm\n\nprivate theorem zhangPartialTraceLeftPosSemidef {A B : Type*} [Fintype A]\n    {joint : Matrix (A × B) (A × B) ℂ} (h : joint.PosSemidef) :\n    (zhangPartialTraceLeft joint).PosSemidef := by\n  have hsum : zhangPartialTraceLeft joint =\n      ∑ a : A, joint.submatrix (fun b => (a, b)) (fun b => (a, b)) := by\n    ext b d\n    simp [zhangPartialTraceLeft, Matrix.sum_apply, Matrix.submatrix_apply]\n  rw [hsum]\n  exact Matrix.posSemidef_sum _ (fun a _ => h.submatrix (fun b => (a, b)))\n\nprivate theorem zhangPartialTraceRightPosSemidef {A B : Type*} [Fintype B]\n    {joint : Matrix (A × B) (A × B) ℂ} (h : joint.PosSemidef) :\n    (zhangPartialTraceRight joint).PosSemidef := by\n  have hsum : zhangPartialTraceRight joint =\n      ∑ b : B, joint.submatrix (fun a => (a, b)) (fun a => (a, b)) := by\n    ext a c\n    simp [zhangPartialTraceRight, Matrix.sum_apply, Matrix.submatrix_apply]\n  rw [hsum]\n  exact Matrix.posSemidef_sum _ (fun b _ => h.submatrix (fun a => (a, b)))\n\n/-- Trace out the left factor. -/\nnoncomputable def zhangMarginalLeft {A B : Type*} [Fintype A] [DecidableEq A]\n    [Fintype B] [DecidableEq B] (rho : ZhangDensityState (A × B)) :\n    ZhangDensityState B := by\n  refine ⟨CStarMatrix.ofMatrix (zhangPartialTraceLeft rho.1), ?_, ?_⟩\n  · apply map_nonneg CStarMatrix.ofMatrixStarAlgEquiv\n    apply Matrix.PosSemidef.nonneg\n    apply zhangPartialTraceLeftPosSemidef\n    exact Matrix.nonneg_iff_posSemidef.mp\n      (map_nonneg CStarMatrix.ofMatrixStarAlgEquiv.symm rho.2.1)\n  · exact (zhangTracePartialTraceLeft rho.1).trans rho.2.2\n\n/-- Trace out the right factor. -/\nnoncomputable def zhangMarginalRight {A B : Type*} [Fintype A] [DecidableEq A]\n    [Fintype B] [DecidableEq B] (rho : ZhangDensityState (A × B)) :\n    ZhangDensityState A := by\n  refine ⟨CStarMatrix.ofMatrix (zhangPartialTraceRight rho.1), ?_, ?_⟩\n  · apply map_nonneg CStarMatrix.ofMatrixStarAlgEquiv\n    apply Matrix.PosSemidef.nonneg\n    apply zhangPartialTraceRightPosSemidef\n    exact Matrix.nonneg_iff_posSemidef.mp\n      (map_nonneg CStarMatrix.ofMatrixStarAlgEquiv.symm rho.2.1)\n  · exact (zhangTracePartialTraceRight rho.1).trans rho.2.2\n\n/-- Regroup the coordinate labels so that tracing out `A` retains `B × C`. -/\nnoncomputable def zhangReassocState {A B C : Type*} [Fintype A] [DecidableEq A]\n    [Fintype B] [DecidableEq B] [Fintype C] [DecidableEq C]\n    (rho : ZhangDensityState ((A × B) × C)) : ZhangDensityState (A × (B × C)) := by\n  let e := (Equiv.prodAssoc A B C).symm\n  refine ⟨CStarMatrix.ofMatrix (rho.1.submatrix e e), ?_, ?_⟩\n  · apply map_nonneg CStarMatrix.ofMatrixStarAlgEquiv\n    exact ((Matrix.nonneg_iff_posSemidef.mp\n      (map_nonneg CStarMatrix.ofMatrixStarAlgEquiv.symm rho.2.1)).submatrix e).nonneg\n  · exact (e.sum_comp (fun i => rho.1 i i)).trans rho.2.2\n\n/-- The spectral formula of §7.1, extended continuously throughout the density states. -/\nstructure ZhangSubentropy where\n  value : {ι : Type} → [Fintype ι] → [DecidableEq ι] → ZhangDensityState ι → ℝ\n  continuous : ∀ {ι : Type} [Fintype ι] [DecidableEq ι], Continuous (@value ι _ _)\n  invariant : ∀ {ι : Type} [Fintype ι] [DecidableEq ι]\n    (rho sigma : ZhangDensityState ι) (U : Matrix.unitaryGroup ι ℂ),\n    CStarMatrix.ofMatrix.symm rho.1 =\n      (U : Matrix ι ι ℂ) * CStarMatrix.ofMatrix.symm sigma.1 * star (U : Matrix ι ι ℂ) →\n    value rho = value sigma\n  formula : ∀ {ι : Type} [Fintype ι] [DecidableEq ι]\n    (rho : ZhangDensityState ι) (p : ι → ℝ),\n    CStarMatrix.ofMatrix.symm rho.1 = Matrix.diagonal (fun i => (p i : ℂ)) →\n    (∀ i, 0 < p i) → (∑ i, p i = 1) → Function.Injective p →\n    value rho = -(∑ i, p i ^ Fintype.card ι * Real.log (p i) /\n      (∏ j ∈ Finset.univ.erase i, (p i - p j)))\n\n/-- The proposed strong subadditivity inequality of Zhang, Singh and Pati. -/\ndef wishpool_target_prop : Prop :=\n  ∀ Q : ZhangSubentropy,\n  ∀ (A B C : Type) [Fintype A] [DecidableEq A]\n    [Fintype B] [DecidableEq B] [Fintype C] [DecidableEq C]\n    (rho : ZhangDensityState ((A × B) × C)),\n    Q.value rho + Q.value (zhangMarginalLeft (zhangMarginalRight rho)) ≤\n      Q.value (zhangMarginalRight rho) + Q.value (zhangMarginalLeft (zhangReassocState rho))\n",
+    "state": "preparing",
+    "target_digest": "d1d19350ce5f6bb58bf39929e8a8196176da4901e3c9489edcfff1faaed8c8ff"
+  },
+  "target_id": "proposition"
+}
