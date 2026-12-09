@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Rank-deficient states are allowed. A zero-dimensional factor gives an empty product index with trace zero, so it has no joint density state.",
+      "clause": "finite-density-states",
+      "conclusion": "The state in the outer universal quantifier has index type ((A × B) × C), which represents the joint tensor product in the manuscript.",
+      "definitions": "ZhangDensityState is a subtype of square complex CStarMatrix matrices cut out by the positive order and matrix trace equal to one.",
+      "dependencies": "Mathlib supplies finite types, complex matrix order and trace. DecidableEq enables finite sums over coordinate labels.",
+      "hypotheses": "Finite-dimensional complex systems use finite orthonormal bases. The joint matrix is positive semidefinite and normalized by its trace.",
+      "nonvacuity": "Joint trace-one density states exist in every triple of positive dimensions, for instance the normalized identity. The upstream witness uses three qubits.",
+      "quantifiers": "The final target quantifies over each triple of finite coordinate types in Type and every joint density state on the corresponding product.",
+      "scope_and_credit": "Zhang, Singh and Pati pose the question for quantum subentropy in §7.1. Choosing finite matrix coordinates gives the stated state domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The partial trace permits singular joint and reduced states. A one-dimensional C gives the same AB matrix under the natural coordinate identification.",
+      "clause": "marginal-ab",
+      "conclusion": "zhangMarginalRight rho has coordinates in A × B and supplies the first subentropy on the right side of the inequality.",
+      "definitions": "The right marginal sums entries with identical C coordinates in the row and column, implementing the partial trace over C.",
+      "dependencies": "zhangPartialTraceRight performs the entrywise finite sum. The trace and positivity lemmas justify the density subtype construction.",
+      "hypotheses": "The input is the joint positive semidefinite trace-one state. The marginal construction derives positivity and trace one for its output.",
+      "nonvacuity": "Every joint state has this marginal. The pinned three-qubit witness gives its pure Bell state on AB.",
+      "quantifiers": "For each quantified joint state the AB state is the image of that same state under the fixed right marginal map.",
+      "scope_and_credit": "The AB marginal in the p. 14 question belongs to the same tripartite state as the other three terms in the displayed manuscript inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product associator permutes coordinate labels in every finite dimension. Rank and the presence of zero eigenvalues impose no extra condition.",
+      "clause": "marginal-bc",
+      "conclusion": "zhangMarginalLeft (zhangReassocState rho) has coordinates in B × C and gives the second term on the right side.",
+      "definitions": "zhangReassocState reindexes rows and columns with the inverse of the product associator. zhangMarginalLeft then sums over identical A coordinates.",
+      "dependencies": "The product equivalence, submatrix construction and partial-trace summation and preservation lemmas implement the BC marginal.",
+      "hypotheses": "Reindexing the joint density matrix preserves positivity and trace, and the partial trace preserves both properties on the resulting density state.",
+      "nonvacuity": "The map is defined on every joint density state. The pinned witness gives the maximally mixed state on its four-dimensional BC subsystem.",
+      "quantifiers": "Each joint state supplies one BC marginal through the same reassociation followed by the left marginal map.",
+      "scope_and_credit": "The BC term in the p. 14 question is the reduced state on the last two systems. The parenthesization only reflects a choice of product coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This iterated trace is defined for any ranks and for one-dimensional factors. The trace preservation lemmas ensure that normalization persists.",
+      "clause": "marginal-b",
+      "conclusion": "zhangMarginalLeft (zhangMarginalRight rho) yields the B density state and supplies the overlap term on the left side.",
+      "definitions": "The nested marginal sums over the shared C coordinate and then the shared A coordinate, leaving B as the row and column index.",
+      "dependencies": "The right and left partial trace maps give the two finite sums. Their composition realizes the trace over the A and C factors.",
+      "hypotheses": "Each application of a marginal map uses the positive semidefinite trace-one output of the preceding step or the original joint density state.",
+      "nonvacuity": "The B marginal is always obtained from the joint state. For the pinned three-qubit witness the construction yields the maximally mixed B qubit.",
+      "quantifiers": "The B state is determined for every joint input by tracing out C and then A.",
+      "scope_and_credit": "The shared subsystem B is the overlap of AB and BC in the p. 14 formulation of Zhang, Singh and Pati.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive pairwise distinct eigenvalues make the logarithms and denominators well defined. In dimension one the denominator is an empty product and log one is zero.",
+      "clause": "spectral-formula",
+      "conclusion": "The formula uses one overall minus sign and the exponent equal to the state dimension. Unitary invariance transports the diagonal value to any matrix with that spectrum.",
+      "definitions": "Fintype.card is the number of eigenvalues, Real.log is the natural logarithm and Finset.univ.erase i supplies exactly the denominator factors with j distinct from i.",
+      "dependencies": "Finite sums and products, Real.log and the unitary conjugation property encode the eigenvalue expression given in the opening paragraph of §7.1.",
+      "hypotheses": "Strict positivity and Function.Injective apply to the diagonal spectral formula. Trace one gives the sum-one condition on the eigenvalue vector.",
+      "nonvacuity": "In every positive dimension a positive strictly ordered probability vector gives a qualifying diagonal state. The pinned canonical family realizes the formula.",
+      "quantifiers": "The family specifies a real value for every finite coordinate type and state, and the formula equation applies to every qualifying diagonal spectrum.",
+      "scope_and_credit": "The p. 13 definition credits Jozsa, Robb and Wootters in reference [20]. The tripartite inequality is the later question stated by Zhang, Singh and Pati.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At repeated eigenvalues a denominator of the displayed formula can vanish, and at zero eigenvalues one takes the continuous limit. Both cases are covered by continuity.",
+      "clause": "continuous-extension",
+      "conclusion": "Values for repeated or zero eigenvalues are the continuous limit of values on positive simple spectra. Density of these spectra and unitary invariance determine the value.",
+      "definitions": "Continuity uses the topology inherited by the density-state subtype of the finite complex matrix space.",
+      "dependencies": "The opening paragraph on p. 13 gives the repeated-eigenvalue limit and Proposition 7.1(4) on p. 14 states continuity over density matrices.",
+      "hypotheses": "The definition uses continuity together with the diagonal spectral identity and unitary invariance. Repeated eigenvalues and zeros are allowed in the state space.",
+      "nonvacuity": "The pinned canonicalSubentropy supplies a continuous family. The pinned subentropyLike_eq identifies every admitted family with the canonical subentropy.",
+      "quantifiers": "The continuity field applies separately on the entire density-state space in every finite coordinate type and to the same family used in the target.",
+      "scope_and_credit": "These are the specification of Q used by the authors and its spectral boundary convention. The later refutation constructs a witness that uses these boundary values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal statement includes pure and singular states and all nonzero finite dimensions. In dimension one the corresponding coordinate sum has one term.",
+      "clause": "universal-strong-subadditivity",
+      "conclusion": "The inequality is joint plus overlap on the left and AB plus BC on the right, connected by Lean ≤, as in the original p. 14 display.",
+      "definitions": "The same Q family evaluates the joint state, its overlap B and both two-factor marginals, with the dimension chosen by each matrix index type.",
+      "dependencies": "The conclusion combines the frozen density subtype, marginal maps and spectral interface. The later upstream declaration provides a proof of the negation.",
+      "hypotheses": "The joint state is positive semidefinite with trace one. The spectral formula hypotheses are scoped to its definition and continuity covers arbitrary spectra in the target.",
+      "nonvacuity": "The spectral family has a pinned canonical inhabitant, and the pinned Bell-pair state tensored with a maximally mixed qubit is a valid joint input.",
+      "quantifiers": "For every admissible subentropy family and every triple of finite systems, the statement quantifies over every density state on the tensor product.",
+      "scope_and_credit": "This clause is the second question after Proposition 7.1. The first question in the same paragraph is the distinct bipartite inequality recorded under the Datta Conjecture 1 topic.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cc5ec53a0c285549e97f7e8243cba087a31244c3c5e7ea09e0e16732c1cfa542",
+  "repository": "lean4human/L4H-20261209-165618-9D9F-ZhangSinghPatiSubentropyStrongSubadditivity",
+  "reviewer_operation": "site-review--EDBM5xRNaxSCFboO4tdTrd7B78syM1E6xGjhMTBlj8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit covers the complete question after Proposition 7.1 in §7.1, p. 14 of arXiv:1510.08859v2. It anchors the arbitrary joint density state, all three marginals, the §7.1 spectral formula and its boundary extension, and the direction and universal scope of the inequality to exact frozen source and Lean substrings. The separate bipartite question occurs one sentence earlier and has its own problem record.",
+  "source_digest": "6347023955e60f2f0e19c88c3c1e97cd3649c8daed9390345ac9ae6213f3eb0e",
+  "target_id": "proposition"
+}
